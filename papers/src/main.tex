@@ -1,0 +1,462 @@
+% 12 December 2026.
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{tikz-cd}
+\usepackage{microtype}
+\usepackage{enumitem,etoolbox}
+\usepackage{booktabs,tabularx,placeins,needspace}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black,pagebackref=true]{hyperref}
+% Bibliography back-references: ↑ 3, 7, 12
+\renewcommand*{\backref}[1]{}
+
+\renewcommand*{\backrefalt}[4]{%
+  \ifnum#1>0\relax
+    \ensuremath{\uparrow}\,#2%
+  \fi
+}
+
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backreflastsep}{, }
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\ddc}{dd^c}
+\newcommand{\psh}{\mathrm{psh}}
+\newcommand{\Levi}{\mathcal L}
+\newcommand{\barp}{\bar\partial}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{\operatorname{pr}}
+\newcommand{\Uone}{\mathrm U(1)}
+
+\title[Moving targets for complex H\'enon maps]{Avoiding moving targets under coordinate projections of complex H\'enon maps}
+\author[Zhijian Chen]{Zhijian Chen\textsuperscript{1}}
+\address{\textsuperscript{1}Institute of Mathematics, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China}
+\email{chenzhijian@amss.ac.cn}
+\date{\today}
+\subjclass[2020]{Primary 37F80, Secondary 37D05, 37B10, 28A80}
+\keywords{Complex H\'enon map, collision attractor, horseshoe, moving target, Hausdorff dimension}
+
+\setcounter{tocdepth}{1}
+% Retain normal section spacing after the contents, without amsart's extra skip.
+\makeatletter
+\patchcmd{\@starttoc}{\addvspace{32\p@\@plus14\p@}}{}{}%
+  {\PackageError{moving-targets}{Cannot adjust contents spacing}{}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+For any complex H\'enon map and any prescribed sequence of complex
+numbers, we find an orbit in the support of the measure of maximal
+entropy whose first coordinate stays uniformly separated from the
+corresponding targets at all integer times. This answers a question
+of Forn\ae ss and Sibony. The avoiding set has positive Hausdorff
+dimension in every relatively open part of the support, with a
+separation radius depending on the open set. The result extends to
+countably many holomorphic submersions with individual separation radii.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+Let $f$ be a complex generalized H\'enon map, that is, a finite nonempty
+composition of maps $(z,w)\mapsto(w,P(w)-az)$ with $a\ne0$ and
+$\deg P\ge2$. The results also hold in the convention obtained by
+interchanging the two coordinates. Let $\mu$ be the probability
+measure of maximal entropy of $f$ and put $J^*=\supp\mu$.
+We use only two facts about this compact set, recalled in
+Section~\ref{sec:horseshoe}. Write $\pi(z,w)=z$ and $g_n=\pi\circ f^n$.
+
+Forn\ae ss and Sibony \cite[Question~2.23, pp.~534--535]{FS2001}
+ask about collisions at an integer time. In the forward-time version,
+does some H\'enon map admit a point $p\in J^*$ satisfying
+\begin{equation}\label{eq:collision}
+       \inf_{n\ge0}|g_n(p)-g_n(q)|=0
+                        \qquad\text{for every }q\in J^*?
+\end{equation}
+A single time of equality suffices for the infimum to vanish.
+The question arose from the study of collision attractors by Bonifant
+and Forn\ae ss \cite{BF2002}. For fixed $p$ the set of $q$ for which
+the infimum vanishes has full $\mu$-measure by the mixing theorem of
+Bedford and Smillie \cite[Theorem~2.1]{BS1992} and
+\cite[Corollary~2.2]{BF2002}. For any continuous metric on $J^*$,
+Bonifant and Forn\ae ss \cite[Proposition~4.6]{BF2002} proved that
+points avoiding the prescribed orbit are dense in $J^*$.
+The function $|\pi(p)-\pi(q)|$ can vanish at distinct points.
+A lower bound for the distance in $\C^2$ gives no lower bound for
+this projected distance. Indeed \cite[Example~2.7]{BF2002} illustrates
+how a coordinate pseudometric can produce collision with every point
+in a symbolic system.
+
+\begin{theorem}\label{thm:main}
+For each open $U\subset\C^2$ meeting $J^*$ there exist
+$\varepsilon>0$ and $s>0$ such that for every sequence
+$(a_n)_{n\in\mathbb Z}$ in $\C$ the set
+\[
+ \{q\in J^*\cap U: |g_n(q)-a_n|\ge\varepsilon
+                             \text{ for all }n\in\mathbb Z\}
+\]
+has Hausdorff dimension at least $s$.
+\end{theorem}
+
+Taking $a_n=g_n(p)$ answers \eqref{eq:collision} negatively, even if
+negative times are allowed. There is no boundedness or recurrence
+assumption on the targets. For an individual $p$ the union over all
+positive avoidance radii is dense in $J^*$, although it has zero
+$\mu$-measure.
+
+We prove the following simultaneous version. A holomorphic submersion
+to $\C$ means a holomorphic function whose differential never vanishes
+on its domain.
+
+\begin{theorem}\label{thm:countable}
+Let $U$ be as above and let $(u_i)_{i\ge1}$ be a sequence of holomorphic
+submersions to $\C$, each defined on a neighborhood of $J^*$.
+There are $s>0$ and radii $\varepsilon_i>0$ such that for every array
+$(a_{i,n})_{i\ge1,\ n\in\mathbb Z}$ in $\C$, a compact subset of
+$J^*\cap U$ of Hausdorff dimension at least $s$ satisfies
+\begin{equation}\label{eq:avoid}
+      |u_i(f^n q)-a_{i,n}|\ge\varepsilon_i
+                    \qquad(i\ge1,\ n\in\mathbb Z)
+\end{equation}
+at all its points $q$.
+\end{theorem}
+
+For instance, one may require simultaneous separation of both
+coordinates from the respective coordinates of each of countably many
+prescribed orbits. The radii are allowed to decrease with $i$.
+For constant targets forming a dense subset of the plane a common
+positive radius would be impossible already at time zero.
+
+We first choose a compact hyperbolic set in $U$ conjugate under an
+iterate of $f$ to a full shift. Its Bernoulli measure obeys a power
+bound on the inverse images of small discs under each submersion.
+In complex dimension two, one of the stable and unstable complex
+lines always detects a nonzero differential. This permits conditioning
+on just one half of the symbolic coordinates. We then use the
+Lov\'asz local lemma \cite{EL1975} to avoid a countable collection
+of targets while retaining a measure with a power bound on balls.
+For a related use of the local lemma to avoid intervals in lacunary
+Diophantine approximation, see Peres and Schlag \cite{PS2010}.
+
+\section{A horseshoe and estimates on pairs of points}\label{sec:horseshoe}
+
+Let $\Sigma=\{0,1\}^{\mathbb Z}$ with the product topology,
+$\sigma(s)_j=s_{j+1}$ and $\nu$ the product measure giving each
+symbol probability $1/2$. A cylinder prescribes the symbols on a
+finite set of indices.
+
+\begin{lemma}\label{lem:horse}
+There are an integer $m\ge1$, a compact set $\Lambda\subset U\cap J^*$
+and a homeomorphism $\chi:\Sigma\to\Lambda$ with $G\chi=\chi\sigma$,
+where $G=f^m$. On $\Lambda$ there is a continuous $DG$-invariant
+splitting $\C^2=E^s_x\oplus E^u_x$ into complex lines with
+\begin{equation}\label{eq:constants}
+  \|DG_x|_{E^s_x}\|\le1/4,\qquad
+  \|D(G^{-1})_x|_{E^u_x}\|\le1/4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Bedford, Lyubich and Smillie \cite[Corollary~9.3 and
+Theorem~9.6]{BLS1993}, the closure of the periodic saddles is $J^*$
+and the stable and unstable manifolds of each saddle have transverse
+homoclinic intersections away from the saddle. Choose a saddle in $U$
+and pass to its return map. The Birkhoff--Smale homoclinic theorem
+in its local form \cite[Theorem~12.6.6]{FH2018} gives, in an arbitrarily
+small neighborhood of the saddle, a compact hyperbolic horseshoe of
+saddle type for some iterate $G_0$ of $f$, conjugate to the full
+two-sided shift on two symbols. Its periodic points are dense and are
+periodic saddles of $f$, so the whole set lies in $J^*$. The stable
+and unstable spaces are complex since the derivatives are complex
+linear and the spaces are characterized by forward and backward
+contraction.
+
+Choose $h$ large enough that $G=G_0^h$ satisfies \eqref{eq:constants}
+on that set, by uniform hyperbolicity. Restrict the original coding
+to sequences constant on each block $[hj,hj+h-1]$, $j\in\mathbb Z$.
+Reading one symbol per block gives the required full shift for $G$.
+\end{proof}
+
+For $x,y\in\Lambda$ decompose $v=y-x=v_s+v_u$ using the splitting
+at $x$ and set
+\[
+ a(x,y)=\|v_s\|,\qquad b(x,y)=\|v_u\|,\qquad
+ D(x,y)=\max(a(x,y),b(x,y)).
+\]
+There exists $B\ge1$ with $\|v\|/2\le D(x,y)\le B\|v\|$ by compactness.
+
+\begin{lemma}\label{lem:cones}
+For each $0<\delta\le1$ there exists $r_\delta>0$ with the following
+properties for distinct points $x,y\in\Lambda$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\|G^{-j}x-G^{-j}y\|<r_\delta$ for all $j\ge0$, then
+$a(x,y)<\delta b(x,y)$. If the same bound holds for forward times,
+then $b(x,y)<\delta a(x,y)$.
+\item If $\|G^j x-G^j y\|<r_1$ for $-t\le j\le t$ with $t$ a
+nonnegative integer, then $\|x-y\|\le 2Br_1\,2^{-t}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Uniform differentiability of $G^{-1}$ and the bound on the projections
+give, for sufficiently close pairs and $a=a(x,y)$, $b=b(x,y)$,
+\[
+ a(G^{-1}x,G^{-1}y)\ge4a-\tfrac{\delta}{4}\max(a,b),\qquad
+ b(G^{-1}x,G^{-1}y)\le b/4+\tfrac{\delta}{4}\max(a,b).
+\]
+Here the expansion by at least four on the stable line follows by
+inverting \eqref{eq:constants}. For $G$ the same inequalities hold
+with $a,b$ interchanged. Choose $r_\delta$ so that both estimates
+apply. If $a\ge\delta b$, then after one backward step the stable
+component is at least $15a/4$ while $\delta$ times the unstable component
+is at most $a/2$. Hence the inequality persists and the stable component
+at least doubles as long as the pairs remain close. Boundedness rules
+this out for all backward times. The other assertion in (i) follows
+by reversing time. For (ii), take $\delta=1$ and follow the direction
+that doubles the initially larger component for $t$ steps.
+\end{proof}
+
+Choose $b_0$ so large that agreement on $[-b_0,b_0]$ implies distance
+less than $r_1$ under $\chi$, by uniform continuity.
+Agreement on $[-N,N]$ for $N\ge b_0$ gives this closeness after all
+shifts of size at most $N-b_0$. Lemma~\ref{lem:cones}(ii) therefore
+gives a constant $A$ such that
+\begin{equation}\label{eq:holder}
+ \|\chi s-\chi s'\|\le A2^{-N}\quad
+        \text{if }s_j=s'_j\text{ for }|j|\le N.
+\end{equation}
+Enlarge $A$ for $N<b_0$. In the opposite direction let $L\ge2$ bound
+the Lipschitz constants of $G,G^{-1}$ on $\Lambda$, and let $d_0>0$
+be the distance between the two compact images of the cylinders
+$s_0=0$ and $s_0=1$. Then
+\begin{equation}\label{eq:reverse}
+ L^h\|\chi s-\chi s'\|<d_0
+       \quad\Longrightarrow\quad s_j=s'_j\quad (|j|\le h).
+\end{equation}
+Indeed, a disagreement would give distance at least $d_0$ after
+the corresponding shift.
+
+\section{Small discs under holomorphic submersions}
+
+\begin{proposition}\label{prop:projection}
+Let $u$ be a holomorphic submersion near $\Lambda$. There exists
+$C_u>0$ such that with $\beta=\log 2/\log L$ one has
+\[
+ \nu\{s:|u(\chi s)-a|<\rho\}\le C_u\rho^\beta
+                  \qquad(a\in\C,\ 0<\rho<1).
+\]
+\end{proposition}
+\begin{proof}
+Since $du_x$ is complex linear, its restriction to a complex line
+scales every vector's norm by the same factor. The larger of the two
+factors for $E^s_x,E^u_x$ has a positive lower bound $c$ on $\Lambda$.
+Let $M\ge c$ bound $\|du_x\|$ there. Cover $\Lambda$ by open sets on
+each of which a specified one of the two factors is at least $c/2$.
+Choose $0<\delta\le1$ with $M\delta<c/8$. For sufficiently close
+points $x,y$ in an unstable-type set with $a(x,y)<\delta b(x,y)$,
+Taylor's estimate gives
+\[
+ |u(y)-u(x)|
+ \ge (c/2)b(x,y)-M a(x,y)-(c/16)\|y-x\|
+ \ge (c/8)\|y-x\|.
+\]
+There is an identical bound in stable-type sets upon reversing the
+two components.
+
+Partition $\Sigma$ into cylinders prescribing $[-b,b]$ for $b$ large
+enough that each image lies in one member of this cover and has
+diameter below both the Taylor threshold and $r_\delta$.
+On an unstable-type cylinder, fix the entire past $j\le0$.
+Any two remaining sequences agree through index $b$ and retain
+agreement on $[-b,b]$ under every backward shift. By
+Lemma~\ref{lem:cones}(i) the preceding lower bound applies. Thus
+two points in the same target disc of radius $\rho$ have distance
+at most $16\rho/c$ in $\Lambda$.
+
+For sufficiently small $\rho$, let $h\ge b$ be the largest integer
+with $16L^h\rho/c<d_0$. By \eqref{eq:reverse} the symbols on
+$[b+1,h]$ of all such points are identical, if any exist. Under the
+product measure, after fixing the cylinder and the past, the remaining
+coordinates are independent fair bits. The conditional probability
+is at most $2^{b-h}$. For a stable-type cylinder fix the future and
+apply the same argument to $[-h,-b-1]$. Integrating on each cylinder
+gives the same estimate without conditioning. Maximality of $h$ gives
+$2^{-h}\le2(16\rho/(cd_0))^\beta$, and enlargement of the constant
+covers the other radii.
+\end{proof}
+
+\section{Avoidance on the full shift}\label{sec:local}
+
+We recall the finite probabilistic argument, keeping track of the
+probability assigned to cylinders after imposing the avoidance conditions.
+All index intervals below consist of integers.
+
+\begin{lemma}\label{lem:local}
+Let $(B_j)_{j\in J}$ be a finite family of events in a product space,
+each depending on the coordinates in a finite interval $I_j$. Put
+$\Gamma(j)=\{k\ne j:I_j\cap I_k\ne\varnothing\}$. Suppose that
+$0<x_j<1$ and
+\begin{equation}\label{eq:ll}
+   \nu(B_j)\le x_j\prod_{k\in\Gamma(j)}(1-x_k).
+\end{equation}
+Then $F_J=\bigcap_{j\in J}B_j^c$ has positive probability. For an
+event $D$ depending on the indices in $I$ one has
+\[
+  \nu(D\mid F_J)
+  \le \nu(D)\prod_{k:\, I_k\cap I\ne\varnothing}(1-x_k)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+For $S\subset J$ use the analogous notation $F_S$. We prove by induction
+on $|S|$ that $\nu(F_S)>0$ and
+$\nu(B_j\mid F_S)\le x_j$ for $j\notin S$.
+The empty case follows from \eqref{eq:ll}. Positivity follows by
+removing one index and applying the induction hypothesis. For the
+conditional bound, put $T=S\setminus\Gamma(j)$. The event $B_j$ is
+independent of $F_T$. Restoring the remaining conditions one at a time
+and using induction gives
+\[
+ \nu(B_j\mid F_S)
+ \le \frac{\nu(B_j)}{\nu(F_S\mid F_T)}
+ \le \nu(B_j)\prod_{k\in S\setminus T}(1-x_k)^{-1}\le x_j .
+\]
+The same argument applied to $D$, first conditioning only on intervals
+disjoint from $I$, proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:countable}]
+Choose $m,\Lambda,\chi$ as in Lemma~\ref{lem:horse}. For each $i$
+consider the $m$ submersions $v_{i,r}=u_i\circ f^r$, $0\le r<m$,
+near $\Lambda$. Here we use invariance of $J^*$ and invertibility of
+$f$. By \eqref{eq:holder} and Proposition~\ref{prop:projection} there
+are constants $A_i,C_i\ge1$ valid for all $r$ such that the variation
+of $v_{i,r}\circ\chi$ on any cylinder prescribing $[-N,N]$ is at most
+$A_i2^{-N}$ and the probability of a disc of radius $\rho<1$ is at
+most $C_i\rho^\beta$.
+
+Choose a small number $\gamma>0$ with
+$4\gamma<\min(\log2,\beta\log2)$. For each $i\ge1$ choose $N_i$ large,
+write $\ell_i=2N_i+1$ and set
+\[
+ x_i=\frac{\gamma 2^{-i}}{\ell_i},\qquad
+ \varepsilon_i=A_i2^{-N_i}.
+\]
+We require $2\varepsilon_i<1$ and
+\begin{equation}\label{eq:choice}
+       mC_i(2\varepsilon_i)^\beta
+          \le x_i\exp(-2\gamma(\ell_i+1)).
+\end{equation}
+This is possible independently for every $i$ since the exponential
+decay rate on the left in $N_i$ is $\beta\log2>4\gamma$.
+The choices are independent of the targets.
+
+At every position $j\in\mathbb Z$, let $B_{i,j}$ be the union of the
+cylinders on $I_{i,j}=[j-N_i,j+N_i]$ that contain some $s$ satisfying
+\[
+         |v_{i,r}(\chi\sigma^j s)-a_{i,mj+r}|<\varepsilon_i
+                              \quad\text{for some }0\le r<m.
+\]
+Every sequence in that cylinder satisfies the inequality with $2\varepsilon_i$
+and the same $r$. Hence $\nu(B_{i,j})\le mC_i(2\varepsilon_i)^\beta$
+by shift invariance. An interval of length $t$ intersects at most
+$t+\ell_k-1$ intervals of type $k$. As $\sum_k\ell_kx_k=\gamma$
+and $x_k<1/2$, the product of $(1-x_k)$ over any finite collection
+of events whose intervals meet that interval is bounded below by
+\[
+         \exp\left(-2\sum_k(t+\ell_k)x_k\right)
+                             \ge \exp(-2\gamma(t+1)).
+\]
+In particular \eqref{eq:choice} implies \eqref{eq:ll} for every
+finite family, assigning weight $x_i$ to $B_{i,j}$.
+
+Enumerate the events and condition $\nu$ on avoiding the first $p$.
+By Lemma~\ref{lem:local} the conditional measures are defined, and
+each cylinder prescribing $t$ consecutive coordinates has mass at most
+\begin{equation}\label{eq:cylinder}
+                 2^{-t}\exp(2\gamma(t+1)).
+\end{equation}
+Take a weak limit along a subsequence as $p\to\infty$, using compactness
+of $\Sigma$. Cylinders and the events $B_{i,j}$ are clopen, so the
+limit satisfies \eqref{eq:cylinder} and gives every $B_{i,j}$ mass zero.
+Its support avoids all the events. The image $K$ of this support
+under $\chi$ is compact, and Euclidean division $n=mj+r$ proves
+\eqref{eq:avoid} on $K$, including for negative integers $n$.
+
+Let $\omega$ be the image probability measure on $K$. For small
+$\rho>0$ choose $h$ maximal with $2L^h\rho<d_0$. By \eqref{eq:reverse}
+the part of any $\rho$-ball in $K$ is coded by at most one cylinder
+prescribing $[-h,h]$. By \eqref{eq:cylinder},
+\[
+ \omega(B(y,\rho))\le e^{2\gamma}e^{-(2h+1)(\log2-2\gamma)}
+       \le C\rho^s,\qquad s=\frac{2(\log2-2\gamma)}{\log L}>0 .
+\]
+Summing over any fine ball cover of $K$ shows that its Hausdorff
+dimension is at least $s$. Theorem~\ref{thm:main} follows by taking
+$u_i=\pi$ for every $i$ and repeating the same target sequence.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BLS1993}
+E.~Bedford, M.~Lyubich, and J.~Smillie.
+\newblock Polynomial diffeomorphisms of $\C^2$. IV. The measure of maximal entropy and laminar currents.
+\newblock {\em Invent. Math.}, 112:77--125, 1993.
+\newblock \href{https://doi.org/10.1007/BF01232426}{doi:\nolinkurl{10.1007/BF01232426}}.
+
+\bibitem{BS1992}
+E.~Bedford and J.~Smillie.
+\newblock Polynomial diffeomorphisms of $\C^2$. III. Ergodicity, exponents and entropy of the equilibrium measure.
+\newblock {\em Math. Ann.}, 294:395--420, 1992.
+\newblock \href{https://doi.org/10.1007/BF01934331}{doi:\nolinkurl{10.1007/BF01934331}}.
+
+\bibitem{BF2002}
+A.~M.~Bonifant and J.~E.~Forn\ae ss.
+\newblock Attractors.
+\newblock In {\em Complex Geometry}, pages 73--84. Springer, Berlin, 2002.
+\newblock \href{https://doi.org/10.1007/978-3-642-56202-0_4}{doi:\nolinkurl{10.1007/978-3-642-56202-0_4}}.
+
+\bibitem{EL1975}
+P.~Erd\H os and L.~Lov\'asz.
+\newblock Problems and results on 3-chromatic hypergraphs and some related questions.
+\newblock In {\em Infinite and Finite Sets}, Colloq. Math. Soc. J\'anos Bolyai,
+volume~10, pages 609--627. North-Holland, Amsterdam, 1975.
+\newblock \href{https://emis.muni.cz/classics/Erdos/cit/31505117.htm}{Bibliographic record}.
+
+\bibitem{FH2018}
+T.~Fisher and B.~Hasselblatt.
+\newblock \href{https://www.ms.u-tokyo.ac.jp/publication/docs/lecturenotes16-hasselblatt.pdf}{{\em Hyperbolic Flows}}.
+\newblock Lecture Notes in Mathematical Sciences, volume~16. Graduate School of Mathematical Sciences, University of Tokyo, 2018.
+
+\bibitem{FS2001}
+J.~E.~Forn\ae ss and N.~Sibony.
+\newblock Some open problems in higher dimensional complex analysis and complex dynamics.
+\newblock {\em Publ. Mat.}, 45(2):529--547, 2001.
+\newblock \href{https://doi.org/10.5565/PUBLMAT_45201_11}{doi:\nolinkurl{10.5565/PUBLMAT_45201_11}}.
+
+\bibitem{PS2010}
+Y.~Peres and W.~Schlag.
+\newblock Two Erd\H os problems on lacunary sequences. Chromatic number and Diophantine approximation.
+\newblock {\em Bull. Lond. Math. Soc.}, 42(2):295--300, 2010.
+\newblock \href{https://doi.org/10.1112/blms/bdp126}{doi:\nolinkurl{10.1112/blms/bdp126}}.
+
+\end{thebibliography}
+\end{document}
